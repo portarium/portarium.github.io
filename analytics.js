@@ -102,7 +102,7 @@
     const b = document.createElement('button')
     b.type = 'button'
     b.textContent = label
-    if (parent === footer) b.style.cssText = 'display:inline-block;font:inherit;color:inherit;background:none;padding:4px 8px;border:0;text-decoration:underline;cursor:pointer'
+    if (id && parent === footer) b.style.cssText = 'display:inline-block;font:inherit;color:inherit;background:none;padding:4px 8px;border:0;text-decoration:underline;cursor:pointer'
     b.onclick = click
     parent.append(b)
   }

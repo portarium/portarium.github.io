@@ -13,9 +13,10 @@ header, strong, footer, .links { display: flex; align-items: center; gap: 12px }
 header, .links { justify-content: space-between }
 header { height: 76px; border-bottom: 1px solid var(--line) }
 strong { gap: 6px; font-size: 23px; letter-spacing: -.04em }
-a { color: #ced3da; font-size: 14px; text-decoration: none; font-weight: 550 }
-a:hover, span { color: var(--green) }
-a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px }
+footer button { font: inherit; background: none; padding: 0; border: 0; cursor: pointer }
+a, footer button { color: #ced3da; font-size: 14px; text-decoration: none; font-weight: 550 }
+a:hover, footer button:hover, span { color: var(--green) }
+a:focus-visible, footer button:focus-visible { outline: 3px solid var(--green); outline-offset: 4px }
 h1 { font: 400 clamp(54px,7.4vw,91px)/.94 "Jersey 10", monospace; letter-spacing: -.015em; margin: 42px 0 12px }
 p { color: var(--muted); margin: 0 0 34px }
 section { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px }
