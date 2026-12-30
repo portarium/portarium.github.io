@@ -49,15 +49,60 @@
   }
 
   const panel = document.createElement('aside')
-  panel.style.cssText = 'padding:10px 14px;margin:0 0 16px;background:#202127;color:#eee;border-radius:10px;font:14px/1.5 Arial,sans-serif'
+  panel.id = 'analytics-consent'
+  panel.setAttribute('aria-label', 'Google Analytics')
+  const style = document.createElement('style')
+  style.textContent = `
+    #analytics-consent {
+      position: fixed;
+      z-index: 2147483647;
+      inset: auto auto calc(14px + env(safe-area-inset-bottom, 0px)) 50%;
+      transform: translateX(-50%);
+      box-sizing: border-box;
+      width: min(570px, calc(100% - 24px));
+      max-height: 80vh;
+      overflow: auto;
+      margin: 0;
+      padding: 14px 16px;
+      background: #202127;
+      color: #f7f7f4;
+      border: 1px solid #45464d;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px #0009;
+      font: 500 14px/1.4 'Space Grotesk', Arial, sans-serif;
+    }
+    #analytics-consent:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #analytics-consent div { display: flex; gap: 8px }
+    #analytics-consent button {
+      font: inherit;
+      color: inherit;
+      background: #313239;
+      padding: 9px 14px;
+      border: 1px solid #53545c;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    #analytics-consent button:hover { background: #45464d }
+    @media (max-width: 560px) {
+      #analytics-consent { flex-direction: column; text-align: center }
+      #analytics-consent button { min-height: 42px }
+    }
+  `
+  document.head.append(style)
   panel.textContent = ru
-    ? 'Разрешить Google Analytics использовать cookie для статистики посещений и запусков игр? '
-    : 'Allow Google Analytics cookies to measure visits and game launches? '
+    ? 'Разрешить Google Analytics использовать cookie для статистики посещений и запусков игр?'
+    : 'Allow Google Analytics cookies to measure visits and game launches?'
+  const actions = document.createElement('div')
+  panel.append(actions)
   function button(parent, label, click) {
     const b = document.createElement('button')
     b.type = 'button'
     b.textContent = label
-    b.style.cssText = 'display:inline-block;font:inherit;color:inherit;background:none;padding:4px 8px;border:0;text-decoration:underline;cursor:pointer'
+    if (parent === footer) b.style.cssText = 'display:inline-block;font:inherit;color:inherit;background:none;padding:4px 8px;border:0;text-decoration:underline;cursor:pointer'
     b.onclick = click
     parent.append(b)
   }
@@ -73,14 +118,21 @@
     localStorage.setItem(key, value)
     apply(value)
   }
-  button(panel, ru ? 'Разрешить' : 'Allow', () => choose('yes'))
-  button(panel, ru ? 'Отказаться' : 'Decline', () => choose('no'))
+  button(actions, ru ? 'Разрешить' : 'Allow', () => choose('yes'))
+  button(actions, ru ? 'Отказаться' : 'Decline', () => choose('no'))
   button(footer, ru ? 'Аналитика' : 'Analytics', () => {
     panel.hidden = false
-    panel.scrollIntoView({ block: 'nearest' })
     panel.querySelector('button').focus()
   })
-  home.prepend(panel)
+  home.append(panel)
+  // Keep the last controls reachable on short screens without moving content.
+  const clearance = document.createElement('div')
+  document.body.append(clearance)
+  new ResizeObserver(() => {
+    clearance.style.height = panel.offsetHeight
+      ? 'calc(' + (panel.offsetHeight + 24) + 'px + env(safe-area-inset-bottom, 0px))'
+      : '0'
+  }).observe(panel)
   window.addEventListener('storage', e => {
     if (e.key === key || !e.key) apply(localStorage.getItem(key))
   })
