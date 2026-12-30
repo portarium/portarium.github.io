@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;--green:#c0fc75;background:#0d0f11;color:#fafaf6;font-family:system-ui; width:1280px;height:640px;position:relative;overflow:hidden}
+body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none}
+body:before{background:radial-gradient(ellipse 56% 88% at 78% 48%,#334032 0%,#18211d 54%,transparent 100%)}
+body:after{background:radial-gradient(#c0fc7544 1.25px,transparent 1.5px) 0 0 / 18px 18px;mask-image:linear-gradient(to right,transparent 30%,#000);z-index:0}
+main{position:absolute;left:68px;top:52px;width:465px;height:536px;display:flex;flex-direction:column;justify-content:space-between;z-index:1}
+header{display:flex;gap:13px;align-items:center;font-size:34px;line-height:40px;letter-spacing:-1.55px;font-weight:720}
+small{display:block;font:700 20px/26px Menlo,monospace;text-transform:uppercase;color:var(--green);letter-spacing:1.45px}
+h1{font-size:${size}px;font-weight:790;line-height:1.015;letter-spacing:-.045em;white-space:nowrap;margin:15px 0 0 -4px}
+footer{font-size:24px;line-height:1.5;color:#b8bfbd;letter-spacing:-.4px}
+strong{display:flex;align-items:center;gap:13px;font-size:30px;letter-spacing:-.95px;color:#fafaf6;font-weight:640}
+figure{position:absolute;right:54px;top:50%;transform:translateY(-50%);margin:0;padding:0 6px 6px;border-radius:19px;z-index:1;background:linear-gradient(#393e42,#272c30);border:1px solid #ffffff32;box-shadow:0 20px 40px #0006,0 5px 12px #0004}
+img{width:${width}px;height:auto;display:block;border-radius:2px 2px 12px 12px}
+nav{height:48px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:530;color:#e1e4e7}
+nav:before{content:'';position:absolute;left:15px;width:12px;height:12px;border-radius:50%;background:#ff7569;box-shadow:20px 0 #ffbf4c,40px 0 #46cf70}
+nav:after{content:'•••';position:absolute;right:15px;font-size:15px;letter-spacing:2px;color:#b4bbc2}
+</style><main>
+<header><svg width="36" height="40" viewBox="9 7 23 26">${logo}</svg>Portarium</header>
+<section><small>${year} · ${genre}</small><h1><span>${title}</span></h1></section>
+<footer><strong><svg width="35" height="30" viewBox="0 0 35 30" fill="none" stroke="#c0fc75" stroke-width="2.5"><rect x="1.5" y="2" width="32" height="26" rx="4"/><path d="M2 9h31"/><path d="M15 13l8 5-8 5Z" fill="#c0fc75" stroke="none"/></svg>Play in your browser</strong>Requires original game files.</footer>
+</main><figure><nav>${engine}</nav><img src="${image}"></figure>
